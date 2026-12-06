@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeMitra AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #fff0f6;
+            margin: 0;
+        }
+        header {
+            background: purple;
+            color: white;
+            padding: 20px;
+        }
+        h1 { color: purple; }
+        .box {
+            background: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 20px 35px;
+            border-radius: 50%;
+            font-size: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav style="text-align:center; padding:20px; background:white;">
+    <a href="/" style="margin:10px;">Home</a>
+    <a href="/register" style="margin:10px;">Register</a>
+    <a href="/login" style="margin:10px;">Login</a>
+    <a href="/dashboard" style="margin:10px;">Dashboard</a>
+    <a href="/ai-detection" style="margin:10px;">AI Detection</a>
+</nav>
+<a href="/safety-tips" style="margin:10px;">Safety Tips</a>
+        <h2>🛡️ SafeMitra AI</h2>
+        <p>Her Safety, Our Priority</p>
+    </header>
+
+    <div class="box">
+        <h1>Welcome to SafeMitra AI</h1>
+        <p>Women's Safety and Emergency Detection System</p>
+        <button onclick="alert('Demo SOS Button')">SOS</button>
+    </div>
+
+    <div class="box">
+        <h2>Our Features</h2>
+        <p>🚨 Emergency SOS</p>
+        <p>📍 Live Location</p>
+        <p>🤖 AI Detection</p>
+        <p>👥 Emergency Contacts</p>
+    </div>
+<div class="box">
+    <h2>Emergency Contacts</h2>
+
+    <input type="text" id="contactName"
+           placeholder="Enter Contact Name">
+
+    <br><br>
+
+    <input type="tel" id="contactNumber"
+           placeholder="Enter Phone Number">
+
+    <br><br>
+
+    <button onclick="addContact()">
+        Add Contact
+    </button>
+
+    <ul id="contactList"></ul>
+</div>
+
+<script>
+function addContact() {
+    let name = document.getElementById("contactName").value;
+    let number = document.getElementById("contactNumber").value;
+
+    if (name === "" || number === "") {
+        alert("Please enter name and phone number");
+        return;
+    }
+
+    let item = document.createElement("li");
+    item.innerHTML = name + " - " + number;
+
+    document.getElementById("contactList").appendChild(item);
+
+    document.getElementById("contactName").value = "";
+    document.getElementById("contactNumber").value = "";
+}
+</script>
+<div class="box">
+    <h2>📍 Live Location</h2>
+    <p>Click below to check your current location.</p>
+
+    <button onclick="getLocation()">
+        Get My Location
+    </button>
+
+    <p id="locationResult"></p>
+</div>
+
+<script>
+function getLocation() {
+    let result = document.getElementById("locationResult");
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                let latitude = position.coords.latitude;
+                let longitude = position.coords.longitude;
+
+                result.innerHTML =
+                    "Latitude: " + latitude +
+                    "<br>Longitude: " + longitude +
+                    "<br><a target='_blank' href='https://www.google.com/maps?q=" +
+                    latitude + "," + longitude +
+                    "'>View on Google Maps</a>";
+            },
+            function() {
+                result.innerHTML =
+                    "Location permission denied or unavailable.";
+            }
+        );
+    } else {
+        result.innerHTML = "Location is not supported.";
+    }
+}
+</script>
+<div class="box">
+    <h2>🚨 Emergency SOS Alert</h2>
+    <p>Press the button to activate the demo SOS alert.</p>
+
+    <button onclick="activateSOS()">
+        SEND SOS
+    </button>
+
+    <p id="sosMessage"></p>
+</div>
+
+<script>
+function activateSOS() {
+    document.getElementById("sosMessage").innerHTML =
+        "SOS Demo Activated! Please contact emergency services if needed.";
+
+    alert("Demo SOS activated. No real alert was sent.");
+}
+</script>
+</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Safe Mitra AI</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Safe Mitra AI</h1>
+
+    <h2>AI-Based Women's Safety System</h2>
+
+    <p>Your Safety, Our Priority.</p>
+
+    <button onclick="alert('Emergency Alert!')">
+        SOS Emergency
+    </button>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+</html>

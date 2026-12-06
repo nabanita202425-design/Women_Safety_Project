@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeMitra AI Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fff3fa;
+            color: #38213f;
+        }
+
+        header {
+            background: purple;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .welcome {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .welcome h1 {
+            color: purple;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 12px #e5cce5;
+        }
+
+        .card h2 {
+            color: purple;
+        }
+
+        button {
+            background: purple;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .sos {
+            background: crimson;
+        }
+
+        footer {
+            background: purple;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ SafeMitra AI</h1>
+    <p>Her Safety, Our Shield</p>
+</header>
+
+<div class="welcome">
+    <h1>Welcome to Your Safety Dashboard</h1>
+    <p>Your safety matters. Stay aware, stay protected.</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🚨 Emergency SOS</h2>
+        <p>Activate demo emergency alert.</p>
+        <button class="sos" onclick="alert('Demo SOS activated. No real alert sent.')">
+            SEND SOS
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>📍 Live Location</h2>
+        <p>Check your current location.</p>
+        <button onclick="getLocation()">Get Location</button>
+        <p id="location"></p>
+    </div>
+
+    <div class="card">
+        <h2>👥 Emergency Contacts</h2>
+        <p>Manage your trusted contacts.</p>
+        <button onclick="alert('Contact management coming soon!')">
+            View Contacts
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>🤖 AI Detection</h2>
+        <p>Intelligent emergency detection.</p>
+        <button onclick="alert('AI detection is under development.')">
+            Check Status
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>💡 Safety Tips</h2>
+        <p>Stay alert and share your travel plans with trusted people.</p>
+    </div>
+
+    <div class="card">
+        <h2>🔐 Account</h2>
+        <p>Thank you for using SafeMitra AI.</p>
+        <button onclick="location.href='/login'">Logout</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 SafeMitra AI | Her Safety, Our priority.</p>
+</footer>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                document.getElementById("location").innerHTML =
+                    "Latitude: " + position.coords.latitude +
+                    "<br>Longitude: " + position.coords.longitude;
+            },
+            function() {
+                document.getElementById("location").innerHTML =
+                    "Location permission denied or unavailable.";
+            }
+        );
+    } else {
+        alert("Location is not supported.");
+    }
+}
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<button onclick="sendSOS()">SOS EMERGENCY</button>
+<button onclick="startSOS()">SOS Emergency</button>
+</body>
+</html>
